@@ -1,0 +1,22 @@
+{
+  "name": "guild-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A cross-platform real-time community chat app",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "desktop": "npm --prefix desktop start",
+    "package:win": "npm --prefix desktop run package:win",
+    "package:mac": "npm --prefix desktop run package:mac",
+    "package:linux": "npm --prefix desktop run package:linux"
+  },
+  "dependencies": {
+    "better-sqlite3": "13.2.0",
+    "express": "5.3.0",
+    "socket.io": "4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "4.8.4"
+  }
+}

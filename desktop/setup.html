@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Connect to Guild</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { display: grid; min-height: 100vh; margin: 0; place-items: center; padding: 28px; color: #eef0f4; background: radial-gradient(ellipse at 50% 0%, #27233d, #111318 65%); font: 14px system-ui, sans-serif; }
+      main { width: min(100%, 390px); padding: 32px; border: 1px solid #2c2e37; border-radius: 18px; background: #191b22; }
+      .mark { display: grid; width: 45px; height: 45px; place-items: center; border-radius: 14px; color: #17151e; background: linear-gradient(140deg, #c0b5ff, #8570ec); font-size: 23px; font-weight: 800; }
+      h1 { margin: 22px 0 8px; font-size: 23px; letter-spacing: -.04em; }
+      p { color: #9a9daa; line-height: 1.55; }
+      label { display: block; margin: 22px 0 7px; color: #d7d8df; font-size: 12px; font-weight: 600; }
+      input { width: 100%; padding: 12px; border: 1px solid #343640; border-radius: 8px; outline: 0; color: white; background: #111318; font: inherit; }
+      input:focus { border-color: #8d78ed; }
+      button { width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 8px; color: white; background: #7662d9; font: inherit; font-weight: 700; cursor: pointer; }
+      button:disabled { opacity: .6; cursor: wait; }
+      #error { min-height: 18px; margin: 9px 0 0; color: #ff9aab; font-size: 12px; }
+      .hint { margin: 16px 0 0; font-size: 11px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mark" aria-hidden="true">G</div>
+      <h1>Connect to your Guild</h1>
+      <p>Enter the website address for your Guild community. You can get this from whoever hosts it.</p>
+      <form id="connect-form">
+        <label for="server-url">Server address</label>
+        <input id="server-url" type="url" placeholder="https://chat.example.com" autocomplete="url" required>
+        <p id="error" aria-live="polite"></p>
+        <button id="connect-button" type="submit">Connect</button>
+      </form>
+      <p class="hint">Use a trusted HTTPS address for public communities.</p>
+    </main>
+    <script>
+      const form = document.querySelector("#connect-form");
+      const input = document.querySelector("#server-url");
+      const error = document.querySelector("#error");
+      const button = document.querySelector("#connect-button");
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        error.textContent = "";
+        button.disabled = true;
+        try {
+          await window.guildDesktop.connect(input.value.trim());
+        } catch (cause) {
+          error.textContent = cause.message || "Could not connect to that server.";
+          button.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

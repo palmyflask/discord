@@ -1,0 +1,68 @@
+{
+  "name": "guild-chat-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Guild cross-platform desktop client",
+  "homepage": "https://github.com/palmyflask/discord",
+  "repository": "https://github.com/palmyflask/discord",
+  "author": "Guild Contributors <noreply@github.com>",
+  "desktopName": "Guild",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "package:win": "electron-builder --win nsis --publish never",
+    "package:mac": "electron-builder --mac dmg --publish never",
+    "package:linux": "electron-builder --linux AppImage deb --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.1",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "@electron/asar": {
+      ".": "4.3.4",
+      "glob": "15.0.7",
+      "minimatch": "11.0.15"
+    },
+    "@electron/universal": {
+      "minimatch": "11.0.15"
+    },
+    "app-builder-lib": {
+      "minimatch": "11.0.15",
+      "semver": "7.8.6",
+      "tar": "8.1.9"
+    },
+    "temp": {
+      "rimraf": "6.1.5"
+    }
+  },
+  "build": {
+    "appId": "app.guildchat.desktop",
+    "productName": "Guild",
+    "directories": {
+      "output": "../release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "setup.html",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.social-networking"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Network",
+      "syncDesktopName": true,
+      "maintainer": "Guild Contributors <noreply@github.com>"
+    }
+  }
+}

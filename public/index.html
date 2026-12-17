@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111318">
+    <meta name="description" content="A welcoming place to chat with your community.">
+    <title>Guild — community chat</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main id="auth" class="auth-shell">
+      <section class="auth-card">
+        <div class="brand-mark" aria-hidden="true">G</div>
+        <p class="eyebrow">YOUR COMMUNITY, TOGETHER</p>
+        <h1>Make a little room.</h1>
+        <p class="muted">A cozy place to talk, share ideas, and keep up with your people.</p>
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" data-mode="login" role="tab" aria-selected="true">Sign in</button>
+          <button class="auth-tab" data-mode="register" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <form id="auth-form">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" minlength="3" maxlength="24" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required>
+          <p id="auth-error" class="form-error" aria-live="polite"></p>
+          <button id="auth-submit" class="primary-button" type="submit">Sign in</button>
+        </form>
+        <p class="auth-note">Passwords are private. Be kind to one another.</p>
+      </section>
+    </main>
+
+    <div id="chat" class="app-shell" hidden>
+      <aside class="sidebar">
+        <header class="workspace-header">
+          <span class="workspace-icon">G</span>
+          <span class="workspace-title">The Commons<small>community space</small></span>
+          <span class="status-dot" title="Connected"></span>
+        </header>
+        <div class="sidebar-label">YOUR CHANNELS <button id="add-channel" class="icon-button" aria-label="Create channel" title="Create channel">+</button></div>
+        <nav id="channel-list" aria-label="Channels"></nav>
+        <footer class="user-card">
+          <div id="avatar" class="avatar">G</div>
+          <div class="user-meta"><strong id="current-user"></strong><small>Here to chat</small></div>
+          <button id="logout" class="icon-button" aria-label="Sign out" title="Sign out">↗</button>
+        </footer>
+      </aside>
+
+      <section class="chat-panel">
+        <header class="channel-header">
+          <span class="hash-mark">#</span>
+          <h2 id="channel-title">general</h2>
+          <p id="channel-description">A place for everyone to say hello.</p>
+        </header>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="message-form" class="message-composer">
+          <label class="sr-only" for="message-input">Message</label>
+          <textarea id="message-input" rows="1" maxlength="2000" placeholder="Message #general" required></textarea>
+          <button class="send-button" type="submit" aria-label="Send message">↑</button>
+        </form>
+        <p class="composer-hint">Enter to send · Shift + Enter for a new line</p>
+      </section>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
