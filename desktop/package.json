@@ -10,9 +10,9 @@
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
-    "package:win": "electron-builder --win nsis --publish never",
-    "package:mac": "electron-builder --mac dmg --publish never",
-    "package:linux": "electron-builder --linux AppImage deb --publish never"
+    "package:win": "electron-builder --win nsis portable --publish never",
+    "package:mac": "electron-builder --mac dmg zip --publish never",
+    "package:linux": "electron-builder --linux AppImage deb tar.gz --publish never"
   },
   "devDependencies": {
     "electron": "45.8.1",
@@ -49,16 +49,23 @@
       "package.json"
     ],
     "win": {
-      "target": "nsis"
+      "target": [
+        "nsis",
+        "portable"
+      ]
     },
     "mac": {
-      "target": "dmg",
+      "target": [
+        "dmg",
+        "zip"
+      ],
       "category": "public.app-category.social-networking"
     },
     "linux": {
       "target": [
         "AppImage",
-        "deb"
+        "deb",
+        "tar.gz"
       ],
       "category": "Network",
       "syncDesktopName": true,
