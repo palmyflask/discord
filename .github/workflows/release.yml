@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: windows-latest
+          - os: windows-2022
             command: npm run package:win
           - os: macos-15
             command: npm run package:mac
@@ -38,7 +38,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Guild-${{ runner.os }}
-          path: release/*
+          path: |
+            release/*.exe
+            release/*.dmg
+            release/*.AppImage
+            release/*.deb
+            release/*.blockmap
+            release/latest*.yml
           if-no-files-found: error
   publish:
     needs: build
@@ -59,4 +65,4 @@ jobs:
             rc) TAG=v1.0.0-rc.1; PRE=--prerelease;;
             stable) TAG=v1.0.0; PRE=;;
           esac
-          gh release create "$TAG" artifacts/* --repo "$GITHUB_REPOSITORY" --title "Guild $CHANNEL" --notes "Guild $CHANNEL release. Unsigned installers. Web/PWA + Windows .exe + macOS dmg + Linux AppImage/deb." $PRE || gh release upload "$TAG" artifacts/* --repo "$GITHUB_REPOSITORY" --clobber
+          gh release create "$TAG" artifacts/* --repo "$GITHUB_REPOSITORY" --title "Guild $CHANNEL" --notes "Guild $CHANNEL unsigned desktop builds for Windows, macOS, and Linux." $PRE
