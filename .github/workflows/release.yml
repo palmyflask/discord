@@ -1,0 +1,62 @@
+name: Guild Release
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        type: choice
+        options: [alpha, beta, rc, stable]
+        required: true
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            command: npm run package:win
+          - os: macos-15
+            command: npm run package:mac
+          - os: ubuntu-latest
+            command: npm run package:linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix desktop
+      - run: ${{ matrix.command }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Guild-${{ runner.os }}
+          path: release/*
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          case "$CHANNEL" in
+            alpha) TAG=v1.0.0-alpha.1; PRE=--prerelease;;
+            beta) TAG=v1.0.0-beta.1; PRE=--prerelease;;
+            rc) TAG=v1.0.0-rc.1; PRE=--prerelease;;
+            stable) TAG=v1.0.0; PRE=;;
+          esac
+          gh release create "$TAG" artifacts/* --repo "$GITHUB_REPOSITORY" --title "Guild $CHANNEL" --notes "Guild $CHANNEL release. Unsigned installers. Web/PWA + Windows .exe + macOS dmg + Linux AppImage/deb." $PRE || gh release upload "$TAG" artifacts/* --repo "$GITHUB_REPOSITORY" --clobber
