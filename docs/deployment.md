@@ -10,10 +10,10 @@ the desktop app. They are released independently.
 
 ## Chat server
 
-Requirements: Node.js 20 or newer.
+Requirements: Node.js 22 or newer.
 
 ```bash
-npm install --omit=dev
+npm ci --omit=dev
 NODE_ENV=production PORT=3000 DATABASE_PATH=data/guild.sqlite npm start
 ```
 
@@ -24,7 +24,7 @@ NODE_ENV=production PORT=3000 DATABASE_PATH=data/guild.sqlite npm start
 | `PORT` | `3000` | Port the HTTP and WebSocket server listens on. |
 | `DATABASE_PATH` | `data/guild.sqlite` | SQLite database file. Keep this on persistent disk. |
 | `NODE_ENV` | _(unset)_ | Set to `production` in production so session cookies are marked secure. |
-| `TRUST_PROXY` | _(unset)_ | Set to `1` when running behind a reverse proxy such as Caddy or nginx. |
+| `TRUST_PROXY` | _(unset)_ | Set to `1` when TLS terminates at a reverse proxy such as Caddy or nginx. |
 
 Copy [`config/.env.example`](../config/.env.example) as a starting point.
 Never commit a real `.env` file or the `data/` directory.
@@ -51,12 +51,17 @@ https://palmyflask.github.io/discord/ by the GitHub Pages workflow in
 
 ## Desktop app
 
-Desktop installers are attached to GitHub Releases:
-https://github.com/palmyflask/discord/releases
+Download desktop builds from GitHub Releases:
+https://github.com/palmyflask/discord/releases/latest
+(all releases: https://github.com/palmyflask/discord/releases)
 
-The release workflow builds the Electron app in `desktop/` for Windows,
-macOS, and Linux. On first run, the app asks for the Guild server URL to
-connect to.
+The GitHub Actions workflow packages the Electron app in `desktop/` for
+Windows, macOS, and Linux and uploads each result as a workflow artifact
+when manually run or when a `v*` tag is pushed. Installers are written to
+`release/` when packaging locally. On first launch the app asks for the
+Guild server address and saves it; set `GUILD_SERVER_URL` to override the
+saved address. Public servers should use HTTPS. macOS distribution outside
+local use may additionally require Apple code signing and notarization.
 
 ## Release checklist
 
