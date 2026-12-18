@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Guild logo</title>
+  <desc id="desc">A white hashtag inside a rounded speech bubble on a blurple gradient. Guild — https://palmyflask.github.io/discord/</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5865f2"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <path fill="#fff" d="M146 128h220a38 38 0 0 1 38 38v150a38 38 0 0 1-38 38h-98l-64 54v-54h-58a38 38 0 0 1-38-38V166a38 38 0 0 1 38-38Z" opacity=".96"/>
+  <text x="256" y="302" text-anchor="middle" font-family="Arial, sans-serif" font-size="150" font-weight="800" fill="#5865f2">#</text>
+</svg>
