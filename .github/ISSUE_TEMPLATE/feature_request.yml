@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest an idea for Guild (web, desktop, server, or website)
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement to Guild.
+        Website: https://palmyflask.github.io/discord/
+        Releases: https://github.com/palmyflask/discord/releases
+        Owner: Jayden Imel (palmyflask@outlook.com)
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Guild is this for?
+      options:
+        - Web client (public/)
+        - Desktop app (desktop/)
+        - Server (src/)
+        - Website (website/)
+        - Documentation (docs/)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the situation where you wanted this feature.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+      description: Describe the feature as you imagine using it.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+      description: Workarounds or other approaches you tried.
