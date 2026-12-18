@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node.js 20 or newer (the server uses the built-in `node:sqlite` module)
+- Node.js 22 or newer (the server uses the built-in `node:sqlite` module)
 - npm
 - Git
 
@@ -11,12 +11,12 @@
 ```bash
 git clone https://github.com/palmyflask/discord.git
 cd discord
-npm install
+npm ci
 npm start
 ```
 
 Then open http://localhost:3000, register an account, and start chatting.
-The first account can create channels; later accounts join the same server.
+A `#general` channel is ready when you sign up.
 
 Useful environment variables while developing:
 
@@ -32,8 +32,7 @@ See [`config/.env.example`](../config/.env.example) for all supported settings.
 npm test
 ```
 
-Tests live in `test/` and use Node's built-in test runner. They start the
-server against a temporary database, so they never touch your real data.
+Tests live in `test/` and use Node's built-in test runner.
 
 ## Check the repository structure
 
@@ -53,13 +52,17 @@ BASE_URL=http://localhost:3000 node scripts/health-check.mjs
 ## Work on the desktop app
 
 ```bash
-cd desktop
-npm install
-npm start
+npm ci --prefix desktop
+GUILD_SERVER_URL=http://localhost:3000 npm run desktop
 ```
 
-The desktop app asks for a Guild server URL on first run. Point it at your
-local server (for example `http://localhost:3000`) while developing.
+The desktop app is an Electron shell around a Guild server. On first launch
+it asks for the server address and saves it; `GUILD_SERVER_URL` overrides the
+saved address. Point it at your local server while developing.
+
+Package installers with `npm run package:win`, `npm run package:mac`, or
+`npm run package:linux` on the matching operating system, or download builds
+from https://github.com/palmyflask/discord/releases/latest
 
 ## Work on the website
 
@@ -88,3 +91,5 @@ and JavaScript there directly; there is no build step.
 4. Describe what changed and how you verified it.
 
 Questions: Jayden Imel — palmyflask@outlook.com
+Website: https://palmyflask.github.io/discord/
+Releases: https://github.com/palmyflask/discord/releases
