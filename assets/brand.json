@@ -1,0 +1,32 @@
+{
+  "name": "Guild",
+  "tagline": "A Discord-style chat you can host yourself.",
+  "website": "https://palmyflask.github.io/discord/",
+  "repository": "https://github.com/palmyflask/discord",
+  "releases": "https://github.com/palmyflask/discord/releases",
+  "latestRelease": "https://github.com/palmyflask/discord/releases/latest",
+  "owner": {
+    "name": "Jayden Imel",
+    "email": "palmyflask@outlook.com",
+    "github": "palmyflask"
+  },
+  "colors": {
+    "brand": "#5865f2",
+    "brandGradientEnd": "#8b5cf6",
+    "background": "#1e1f22",
+    "surface": "#2b2d31",
+    "text": "#dbdee1",
+    "textMuted": "#b5bac1",
+    "linkOnDark": "#8ea1ff"
+  },
+  "assets": {
+    "logo": "assets/logo.svg",
+    "socialPreview": "assets/social-preview.svg",
+    "appIcon": "public/icon.svg"
+  },
+  "usage": [
+    "Use logo.svg on dark or light backgrounds without recoloring the gradient.",
+    "Use social-preview.svg (1280x640) for link previews and release announcements.",
+    "Keep the hashtag speech-bubble mark clear of other artwork."
+  ]
+}
