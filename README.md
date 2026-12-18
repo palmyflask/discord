@@ -1,3 +1,7 @@
+![Guild release roadmap](assets/guild-roadmap.webp)
+
+![Guild](assets/guild.gif)
+
 # Guild
 
 > ## 🌐 Website: https://palmyflask.github.io/discord/
