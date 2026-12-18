@@ -1,0 +1,31 @@
+{
+  "name": "Guild",
+  "description": "A Discord-style chat app with channels, real-time messaging, and a desktop app.",
+  "website": "https://palmyflask.github.io/discord/",
+  "repository": "https://github.com/palmyflask/discord",
+  "releases": "https://github.com/palmyflask/discord/releases",
+  "latestRelease": "https://github.com/palmyflask/discord/releases/latest",
+  "owner": {
+    "name": "Jayden Imel",
+    "email": "palmyflask@outlook.com",
+    "github": "palmyflask"
+  },
+  "server": {
+    "entryPoint": "src/server.js",
+    "defaultPort": 3000,
+    "defaultDatabasePath": "data/guild.sqlite",
+    "environmentVariables": ["PORT", "DATABASE_PATH", "NODE_ENV", "TRUST_PROXY"],
+    "environmentExample": "config/.env.example"
+  },
+  "clients": {
+    "web": "public/",
+    "desktop": "desktop/",
+    "website": "website/"
+  },
+  "documentation": {
+    "architecture": "docs/architecture.md",
+    "api": "docs/api.md",
+    "development": "docs/development.md",
+    "deployment": "docs/deployment.md"
+  }
+}
