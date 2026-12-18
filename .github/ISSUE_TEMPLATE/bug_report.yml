@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a problem with Guild (web, desktop, server, or website)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug in Guild.
+        Website: https://palmyflask.github.io/discord/
+        Releases: https://github.com/palmyflask/discord/releases
+        Owner: Jayden Imel (palmyflask@outlook.com)
+        Please do not include passwords or session cookies in your report.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did the bug happen?
+      options:
+        - Web client (public/)
+        - Desktop app (desktop/)
+        - Server (src/)
+        - Website (website/)
+        - Documentation (docs/)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected instead.
+      placeholder: I clicked ... and then ...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. See the error
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Release version, or the commit you are running.
+      placeholder: "v1.0.0"
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, browser, and Node.js version if self-hosting.
+      placeholder: "Windows 11, Chrome, Node 20"
